@@ -1,36 +1,59 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🧩 Formulario Multi-Paso (Multi Step Form)
 
-## Getting Started
+Este proyecto implementa un **formulario multipasos dinámico** utilizando **Next, React Hook Form y Zustand**, diseñado para recopilar información estructurada de contratos de arrendamiento de forma progresiva, validada y persistente.
 
-First, run the development server:
+El formulario se divide en **pasos condicionales**, donde ciertos pasos o campos se muestran u ocultan según las respuestas del usuario.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+---
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 📄 Vista previa del documento en tiempo real
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+El formulario incluye una **vista previa del contrato en tiempo real**, la cual se actualiza automáticamente a medida que el usuario completa los campos del formulario.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Mientras el usuario escribe o selecciona opciones:
 
-## Learn More
+- Los datos ingresados se reflejan inmediatamente en el documento
+- No es necesario enviar ni avanzar pasos para ver los cambios
+- El contenido del contrato se construye progresivamente
+- Los campos no completados se muestran con valores de relleno visual
 
-To learn more about Next.js, take a look at the following resources:
+Esto permite al usuario **visualizar el resultado final del contrato** antes de completar todo el formulario.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+---
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## 🧠 Sincronización en tiempo real
 
-## Deploy on Vercel
+La sincronización entre el formulario y el documento es completamente automática:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- Cada cambio en el formulario actualiza el estado global
+- El documento consume ese mismo estado
+- El contenido se re-renderiza instantáneamente
+- No existen estados duplicados ni lógica adicional de sincronización
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Gracias a este enfoque, el formulario y el documento permanecen siempre alineados.
+
+---
+
+## 🧩 Construcción progresiva del documento
+
+El documento funciona como una **plantilla dinámica**, donde:
+
+- Los datos del contrato se insertan automáticamente
+- Los campos vacíos se representan con placeholders visibles
+- El lenguaje del documento se adapta a la información ingresada
+- El contenido sigue siendo legible incluso con información incompleta
+
+Esto facilita la revisión del documento durante todo el proceso.
+
+---
+
+## ✨ Experiencia de usuario
+
+La vista previa en tiempo real permite:
+
+- Comprender el impacto de cada campo dentro del contrato
+- Detectar errores de forma inmediata
+- Reducir fricción al completar el formulario
+- Generar mayor confianza en el resultado final
+
+###### Sí amigo, la IA me ayudó a generar este readme XD
